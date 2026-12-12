@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkbound Atlas — the maze only exists where you ink it</title>
+<meta name="description" content="A cartographer's maze: ink the map as you walk, stamp three atlas seals, dodge the Smudge, and reach the gate before your ink runs dry.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="stage" aria-label="Inkbound Atlas game">
+  <aside id="hud" aria-label="Run status">
+    <div class="brand">
+      <div class="compass" aria-hidden="true"><span>N</span></div>
+      <div>
+        <h1>INKBOUND ATLAS</h1>
+        <p class="tag">The maze only exists where you ink it.</p>
+      </div>
+    </div>
+
+    <section class="card objective">
+      <h2 id="levelName">Sheet I · The Margin</h2>
+      <p id="objective">Stamp <b>3 atlas seals</b>, then reach the
+        <span class="gateWord">brass gate</span>. Ink wells refill your pen.</p>
+      <div class="seals" id="seals" aria-label="Atlas seals collected">
+        <span class="seal" data-seal="0">✦</span>
+        <span class="seal" data-seal="1">✦</span>
+        <span class="seal" data-seal="2">✦</span>
+        <em id="sealText">0 / 3 seals</em>
+      </div>
+    </section>
+
+    <section class="card stats" aria-label="Timer and counters">
+      <div><label>TIME</label><strong id="time">0:00.0</strong></div>
+      <div><label>STEPS</label><strong id="steps">0</strong></div>
+      <div><label>SCORE</label><strong id="score">0</strong></div>
+      <div><label>MAP INKED</label><strong id="inked">0%</strong></div>
+    </section>
+
+    <section class="card inkCard">
+      <div class="inkHead"><label for="inkBar">PEN INK</label><span id="inkText">100</span></div>
+      <div class="inkTrack"><div id="inkBar"></div></div>
+      <p id="inkHint">New ground drinks ink. Dry pen = blank map.</p>
+    </section>
+
+    <section class="card mapCard">
+      <div class="mapHead"><h2>Your atlas sheet</h2><span id="mapState">filling…</span></div>
+      <canvas id="minimap" width="184" height="110" aria-label="Minimap that fills as you explore"></canvas>
+      <div class="legend">
+        <span><i class="dot you"></i>you</span>
+        <span><i class="dot sealDot"></i>seal</span>
+        <span><i class="dot wellDot"></i>ink well</span>
+        <span><i class="dot gateDot"></i>gate</span>
+        <span><i class="dot smudgeDot"></i>Smudge</span>
+      </div>
+    </section>
+  </aside>
+
+  <section id="boardWrap">
+    <canvas id="board" width="704" height="440" tabindex="0"
+      aria-label="Maze. Move with arrow keys or WASD, or click a corridor to walk there."></canvas>
+    <div id="banner" hidden>
+      <div class="bannerCard">
+        <p class="bannerKicker" id="bannerKicker">SHEET COMPLETE</p>
+        <h2 id="bannerTitle">The Margin, inked.</h2>
+        <p id="bannerBody"></p>
+        <div class="bannerStats" id="bannerStats"></div>
+        <button id="bannerBtn" type="button">Next sheet →</button>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <aside id="side" aria-label="How to play">
+    <section class="card">
+      <h2>How to play</h2>
+      <ul class="keys">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>Arrows</kbd> walk</li>
+        <li><kbd>Click</kbd> a corridor — walk there</li>
+        <li><kbd>Shift</kbd> dash · costs ink, shakes the Smudge</li>
+        <li><kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute</li>
+      </ul>
+    </section>
+    <section class="card warn">
+      <h2>⚠ The Smudge</h2>
+      <p>It hunts your wet ink. A touch blots <b>25 ink</b> and shoves you
+         back. Dash through it, or break its line of sight around a corner.</p>
+    </section>
+    <section class="card logCard">
+      <h2>Cartographer's log</h2>
+      <ol id="log"></ol>
+    </section>
+    <div class="btnRow">
+      <button id="pauseBtn" type="button">Pause</button>
+      <button id="restartBtn" type="button">Restart sheet</button>
+      <button id="soundBtn" type="button">Sound on</button>
+    </div>
+    <p class="foot">3 sheets · seeded mazes · no two runs alike.<br>
+      Finish fast, ink little, stamp everything.</p>
+  </aside>
+</main>
+<!-- classic script on purpose: the game must also open from file:// -->
+<script src="./src/game.js"></script>
+</body>
+</html>
