@@ -1,0 +1,259 @@
+/* Inkbound Atlas — parchment, ink navy, coral seals, brass gate.
+   Deliberately bright: a paper atlas on a cartographer's desk,
+   not another dark lantern dungeon. */
+* { box-sizing: border-box; }
+:root {
+  --paper: #f6ecd4;
+  --paper-2: #efe0bd;
+  --ink: #1d2a4a;
+  --ink-soft: #3c4c73;
+  --coral: #e4572e;
+  --coral-soft: #f2a03d;
+  --teal: #177e70;
+  --brass: #b8860b;
+  --card: rgba(255, 250, 235, .88);
+  --line: rgba(29, 42, 74, .22);
+}
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(900px 500px at 15% -10%, #ffe9b8 0%, transparent 55%),
+    radial-gradient(800px 600px at 110% 110%, #b7d8cf 0%, transparent 50%),
+    linear-gradient(150deg, #e8d9b0, #d9c48f 55%, #c9ae72);
+}
+#stage {
+  width: min(1280px, 100%);
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr) 248px;
+  gap: 12px;
+  align-items: stretch;
+}
+aside { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 13px;
+  box-shadow: 0 3px 0 rgba(29, 42, 74, .16), 0 10px 22px rgba(84, 62, 20, .16);
+}
+.card h2 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.card p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+.card p b { color: var(--ink); }
+
+/* brand */
+.brand { display: flex; gap: 12px; align-items: center; padding: 2px 4px 0; }
+.compass {
+  width: 62px; height: 62px; flex: 0 0 62px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background:
+    conic-gradient(from 0deg, var(--coral) 0 12%, transparent 12% 25%,
+      var(--ink) 25% 37%, transparent 37% 50%, var(--coral) 50% 62%,
+      transparent 62% 75%, var(--ink) 75% 87%, transparent 87% 100%),
+    radial-gradient(circle, var(--paper) 0 34%, var(--paper-2) 35% 100%);
+  display: grid; place-items: center;
+  box-shadow: 0 4px 0 rgba(29, 42, 74, .25);
+}
+.compass span {
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%;
+  width: 24px; height: 24px; display: grid; place-items: center;
+  font-weight: 700; font-size: 13px;
+}
+.brand h1 {
+  margin: 0; font-size: 27px; line-height: 1.02; letter-spacing: .14em;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 rgba(228, 87, 46, .35);
+}
+.tag { margin: 4px 0 0; font-style: italic; font-size: 13px; color: var(--ink-soft); }
+
+/* objective + seals */
+.gateWord { color: var(--brass); font-weight: 700; }
+.seals { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+.seal {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-style: normal; font-size: 17px;
+  color: rgba(29, 42, 74, .35);
+  border: 2px dashed rgba(29, 42, 74, .4);
+  background: rgba(255, 255, 255, .4);
+  transition: all .25s ease;
+}
+.seal.got {
+  color: #fff7e6; border: 2px solid #a83a17;
+  background: radial-gradient(circle at 35% 30%, #f07b4f, var(--coral) 65%, #b83e18);
+  box-shadow: 0 3px 0 rgba(120, 40, 10, .45), inset 0 0 0 3px rgba(255, 240, 210, .35);
+  transform: rotate(-8deg) scale(1.06);
+}
+.seals em { font-style: normal; font-size: 13px; color: var(--ink-soft); margin-left: 2px; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.stats label {
+  display: block; font-size: 10.5px; letter-spacing: .18em;
+  color: var(--ink-soft); font-family: ui-monospace, Menlo, monospace;
+}
+.stats strong { font-size: 21px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+
+/* ink */
+.inkHead { display: flex; justify-content: space-between; align-items: baseline; }
+.inkHead label { font-size: 11px; letter-spacing: .18em; font-family: ui-monospace, Menlo, monospace; }
+.inkHead span { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.inkTrack {
+  height: 15px; border: 2px solid var(--ink); border-radius: 9px;
+  background: repeating-linear-gradient(90deg, rgba(29,42,74,.14) 0 2px, transparent 2px 26px), #fffaf0;
+  overflow: hidden; margin: 4px 0 6px;
+}
+#inkBar {
+  height: 100%; width: 100%;
+  background: linear-gradient(90deg, #27407a, var(--ink) 60%, #101a33);
+  transition: width .18s ease;
+}
+#inkBar.low { background: linear-gradient(90deg, var(--coral-soft), var(--coral)); }
+#inkHint { font-size: 12px; font-style: italic; }
+
+/* minimap */
+.mapHead { display: flex; justify-content: space-between; align-items: baseline; }
+.mapHead span { font-size: 12px; font-style: italic; color: var(--teal); }
+#minimap {
+  width: 100%; height: auto; display: block;
+  border: 1.5px solid var(--line); border-radius: 9px;
+  background: #fbf3dc;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 4px 11px; margin-top: 7px; font-size: 12px; color: var(--ink-soft); }
+.legend .dot {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  margin-right: 4px; border: 1.5px solid var(--ink); vertical-align: -1px;
+}
+.dot.you { background: #fff; }
+.dot.sealDot { background: var(--coral); }
+.dot.wellDot { background: var(--teal); }
+.dot.gateDot { background: var(--brass); border-radius: 2px; }
+.dot.smudgeDot { background: #2b2135; }
+
+/* board */
+#boardWrap { position: relative; min-width: 0; }
+#board {
+  width: 100%; height: auto; display: block;
+  border: 3px solid var(--ink); border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 6px 0 rgba(29, 42, 74, .35), 0 22px 44px rgba(84, 62, 20, .35);
+  outline: none; cursor: crosshair; touch-action: none;
+}
+#board:focus-visible { box-shadow: 0 6px 0 rgba(29,42,74,.35), 0 0 0 4px rgba(228,87,46,.55); }
+#toast {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%) translateY(8px);
+  background: var(--ink); color: #fdf3d8; font-size: 14.5px; font-style: italic;
+  padding: 7px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+  transition: all .25s ease; white-space: nowrap; max-width: 94%;
+  overflow: hidden; text-overflow: ellipsis;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* banner overlay */
+#banner {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(246, 236, 212, .55); border-radius: 16px;
+}
+#banner[hidden] { display: none; }
+.bannerCard {
+  text-align: center; max-width: 480px; margin: 12px;
+  background: #fffaf0; border: 2.5px solid var(--ink); border-radius: 18px;
+  padding: 22px 30px 20px;
+  box-shadow: 0 8px 0 rgba(29, 42, 74, .35);
+  transform: rotate(-.6deg);
+}
+.bannerKicker { margin: 0; letter-spacing: .3em; font-size: 11.5px; color: var(--coral); font-weight: 700; }
+.bannerCard h2 { margin: 6px 0 8px; font-size: 31px; line-height: 1.1; }
+.bannerCard p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.bannerStats {
+  display: flex; justify-content: center; gap: 22px; margin: 14px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+.bannerStats div label { display: block; font-size: 10px; letter-spacing: .18em; color: var(--ink-soft); font-family: ui-monospace, Menlo, monospace; }
+.bannerStats div strong { font-size: 22px; }
+
+/* side column */
+.keys { margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 2; color: var(--ink-soft); }
+kbd {
+  font-family: ui-monospace, Menlo, monospace; font-size: 11.5px;
+  background: #fffaf0; border: 1.5px solid var(--ink); border-bottom-width: 3px;
+  border-radius: 5px; padding: 1px 6px; margin-right: 2px; color: var(--ink);
+}
+.warn { border-color: rgba(228, 87, 46, .55); background: rgba(255, 241, 226, .92); }
+.warn h2 { color: #a83a17; }
+.logCard { flex: 1; min-height: 92px; }
+#log { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+#log li::marker { color: var(--coral); font-weight: 700; }
+.btnRow { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  color: #fdf3d8; background: var(--ink);
+  border: 2px solid var(--ink); border-radius: 11px;
+  padding: 9px 14px; box-shadow: 0 3px 0 rgba(29, 42, 74, .45);
+}
+button:hover { background: #2b3c68; }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(29, 42, 74, .45); }
+#bannerBtn { background: var(--coral); border-color: #a83a17; font-size: 16px; padding: 11px 22px; }
+#bannerBtn:hover { background: #ef6535; }
+.foot { margin: 0; font-size: 12.5px; font-style: italic; color: rgba(29, 42, 74, .72); line-height: 1.5; }
+
+@media (max-width: 980px) {
+  #stage { grid-template-columns: 1fr; }
+  #boardWrap { order: -1; }
+}
+
+/* Compact plate: the whole desk — HUD, board, minimap, log — must fit
+   a 1280x480 frame, because that is how the sheet is judged and how
+   it should first greet a player. */
+body { padding: 6px; }
+#stage { gap: 10px; }
+aside { gap: 7px; }
+.card { padding: 8px 11px; border-radius: 12px; }
+.card h2 { font-size: 12.5px; margin-bottom: 4px; }
+.card p { font-size: 12.5px; line-height: 1.38; }
+.compass { width: 46px; height: 46px; flex-basis: 46px; }
+.compass span { width: 19px; height: 19px; font-size: 11px; }
+.brand h1 { font-size: 21px; }
+.brand { gap: 10px; }
+.tag { font-size: 11.5px; margin-top: 2px; }
+.seals { margin-top: 6px; }
+.seal { width: 27px; height: 27px; font-size: 14px; }
+.stats { gap: 5px 12px; }
+.stats strong { font-size: 17px; }
+.inkHead span { font-size: 16px; }
+.inkTrack { height: 12px; margin: 3px 0 4px; }
+#inkHint { font-size: 11px; }
+#minimap { height: 104px; object-fit: contain; }
+.legend { font-size: 11px; margin-top: 5px; }
+.keys { font-size: 12.5px; line-height: 1.85; }
+.logCard { min-height: 0; }
+#log { font-size: 12px; line-height: 1.45; }
+button { font-size: 12.5px; padding: 7px 11px; }
+.foot { font-size: 11px; }
+
+/* Compact plate, second pass: measured, not guessed. */
+.brand h1 { font-size: 19px; letter-spacing: .1em; }
+.brand h1 br { display: none; }
+.tag { white-space: nowrap; }
+.tag br { display: none; }
+.objective p { font-size: 12px; }
+.seal { width: 24px; height: 24px; }
+.stats { grid-template-columns: repeat(4, 1fr); gap: 4px 8px; }
+.stats label { font-size: 9px; letter-spacing: .08em; }
+.stats strong { font-size: 15.5px; }
+#minimap { height: 82px; }
+.legend { flex-wrap: nowrap; gap: 4px 8px; font-size: 10.5px; }
+.keys { line-height: 1.75; }
+#board { max-height: calc(100vh - 18px); }
+#minimap { width: 184px; height: 110px; margin: 0 auto; }
